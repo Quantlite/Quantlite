@@ -1,375 +1,200 @@
 <div align="center">
 
-# RITHISH K
+# Rithish K
 
-### Machine Learning · Computer Vision · Robotics
+### AI/ML engineer who ships models onto real robots and edge hardware
 
-**Teaching machines to see, reason, and act.**
+**Computer Vision · Edge AI · ROS 2 · SLAM · Embedded**
 
-<br/>
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Quantlite-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/quantlite)
+[![Email](https://img.shields.io/badge/Email-rithish21102006%40gmail.com-18181B?style=flat-square&logo=gmail&logoColor=white)](mailto:rithish21102006@gmail.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-quantlite.github.io-18181B?style=flat-square&logo=githubpages&logoColor=white)](https://quantlite.github.io)
+![Location](https://img.shields.io/badge/Coimbatore%2C%20India-18181B?style=flat-square&logo=googlemaps&logoColor=white)
 
-[![GitHub](https://img.shields.io/badge/GitHub-Quantlite-18181B?style=flat-square&logo=github&logoColor=white)](https://github.com/Quantlite)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Quantlite-18181B?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/quantlite)
-[![Email](https://img.shields.io/badge/Email-Contact-18181B?style=flat-square&logo=gmail&logoColor=white)](mailto:rithish21102006@gmail.com)
-
-</div>
-
-<br/>
-
-<div align="center">
-
-<img
-  src="https://raw.githubusercontent.com/Quantlite/Quantlite/main/assets/pipeline-banner.svg"
-  alt="Perception to Intelligence to Decision to Action"
-  width="100%"
-/>
+<img src="https://raw.githubusercontent.com/Quantlite/Quantlite/main/assets/pipeline-banner.svg" alt="Perception to Intelligence to Decision to Action" width="100%"/>
 
 </div>
 
-<br/>
+## In 30 seconds
 
-## About
-
-I'm a Computer Science undergraduate building systems that connect **sensing, intelligence, and physical action**.
-
-My work sits at the intersection of:
-
-`Computer Vision` → `Machine Learning` → `Decision Making` → `Robotics`
-
-I enjoy taking an idea from a model or algorithm and turning it into something that can operate in the real world — whether that means detecting objects from a camera, processing a point cloud, navigating a robot, or building an AI system for environmental monitoring.
+- 🎓 **B.E. Computer Science (AI/ML focus)** at KIT Coimbatore, 2024 – present
+- 🤖 **6-month R&D internship at GOAT Robotics** (warehouse AMRs): shipped 6 systems across perception, navigation, simulation and embedded firmware
+- ⚡ I care about the last mile of ML: **INT8 models on CPUs and microcontrollers**, real cameras, real latency budgets
+- 🏆 **3 competition wins**, India Innovates 2026 Grand Finalist, and **₹5 lakh funding** (NASSCOM Foundation × Cisco) for an underwater rover
+- 🚀 Founder of **OPTISENSE**, a portable AI microplastics screening device, now turning into a startup
 
 ---
 
-## How I Think About Intelligent Systems
+## Experience
+
+### R&D Intern · GOAT Robotics · Coimbatore · *Jun 2026 – Dec 2026*
+
+I worked across the whole robot stack, from the camera to the charging dock.
+
+| Area | What I built | Result |
+|---|---|---|
+| **Edge vision / safety** | Real-time warehouse zone monitor in **C++17**: RTSP camera → **YOLO26n INT8 on OpenVINO (CPU)** → zone occupancy → **Modbus TCP** → **ROS 2** stop/move signal for the robot | Refactored a ~1,400-line monolith into a modular, headless-capable service |
+| **3D perception** | Pallet registration pipeline for an autonomous forklift, written with **Eigen only** (no PCL/Open3D): PCA-seeded coarse alignment with an 8-way symmetry search, then multi-scale ICP | **~6.9 mm RMSE in ~28 ms** |
+| **Visual SLAM** | Benchmarking harness that runs **RTAB-Map, ORB-SLAM3 and OpenVINS** on the same real-robot rosbags (D455 and Berxel RGB-D, IMU, wheel odometry) and measures per-process CPU, RAM and real-time factor without counting the GUI | Data-driven pick of the lowest-compute VSLAM for CPU-only ARM robots; patched ORB-SLAM3 for map-reuse localization |
+| **Navigation** | ROS 2 **DataMatrix grid navigator** in C++: A* path planning, a state machine, trapezoidal speed profiles, PID lateral control, odometry fallback | Root-caused 3 control bugs (inverted speed scaling, a decel profile that never reached cruise speed, a sign error in the cross-track PID); validated over **20 days of logged runs** |
+| **Simulation** | **Qt5 + ROS 2** differential-drive simulator: occupancy-grid maps, raycast LiDAR, battery and charging-station model, `/cmd_vel` `/odom` `/scan` | Faster build via `constexpr` toggles, hoisted raycast invariants and `-O3`/LTO; acceptance test + **GitHub Actions CI** |
+| **Embedded** | **ESP32-S3** firmware for the auto-docking charger: LVGL touchscreen UI, MQTT telemetry, **CAN + RS-485** robot link, relay control, Wi-Fi provisioning, production flashing scripts | ~18k lines; CAN bench-tested end to end with a Python robot emulator |
+
+<sub>Company code is private. I'm happy to walk through the architecture and design decisions in an interview.</sub>
+
+---
+
+## Featured projects
 
 <table>
 <tr>
+<td width="50%" valign="top">
 
-<td width="33%" valign="top">
+### 🔬 OPTISENSE: AI microplastics screening
+Portable device that stains water samples with Nile Red, images the whole filter, and counts suspected microplastics with a **custom YOLO model on a Raspberry Pi 4**.
+- Detection model **93–96% accuracy**, won **SCIMIT 2026** and **India Innovates 2026** Grand Finalist
+- Working prototype, now becoming a startup
 
-### PERCEIVE
-
-Computer vision, cameras, depth sensors, and point clouds.
-
-Turning raw sensor data into information a system can understand.
-
-</td>
-
-<td width="33%" valign="top">
-
-### REASON
-
-Machine learning and deep learning.
-
-Building models that classify, detect, estimate, and make decisions under real-world noise.
+`YOLO` `OpenCV` `Raspberry Pi` `Optics`
+[microplastic_detect →](https://github.com/Quantlite/microplastic_detect)
 
 </td>
+<td width="50%" valign="top">
 
-<td width="33%" valign="top">
+### 🎙️ CAGE-KWS: on-device wake word (SIH 2026)
+Confidence-adaptive keyword spotting ("Hey Astra") built for an **ESP32-S3 + I2S mic**, feeding streaming ASR on a host.
+- **DS-CNN INT8, 98.33% validation accuracy, ~37 KB model**
+- End-to-end data → train → quantize → evaluate pipeline
 
-### ACT
-
-ROS 2, robotics, navigation, and control.
-
-Connecting an intelligent decision to something that actually happens in the physical world.
+`TinyML` `INT8` `ESP32-S3` `Audio ML`
+[CAGE-KWS →](https://github.com/Quantlite/CAGE-KWS)
 
 </td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
+### 🌊 Semi-autonomous underwater rover
+Inspection and salvage ROV with **ML-based human detection** and a custom ground station.
+- **₹5,00,000 funding** from NASSCOM Foundation × Cisco
+
+`Robotics` `Computer Vision` `Real-time control`
+[Underwater_Rover_Simulation →](https://github.com/Quantlite/Underwater_Rover_Simulation)
+
+</td>
+<td width="50%" valign="top">
+
+### 📷 Neural stereo vs RealSense D455
+Experiment comparing **S²M²-S neural stereo depth** against the D455's built-in depth on the same IR pairs, for robot obstacle detection and RGB-D SLAM.
+- ~151 ms per inference (~6.6 FPS) on an RTX 4050 laptop GPU; accuracy benchmark in progress
+
+`Depth estimation` `PyTorch` `RealSense`
+[S2M2-vs-Realsense-D455 →](https://github.com/Quantlite/S2M2-vs-Realsense-D455)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🔊 EchoFind: self-supervised audio retrieval
+Self-supervised audio search engine built for **IEEE Impulse 2026**.
+
+`Self-supervised learning` `Embeddings`
+[EchoFind-Impulse2026 →](https://github.com/Quantlite/EchoFind-Impulse2026)
+
+</td>
+<td width="50%" valign="top">
+
+### 🍚 Rice grain classification
+CNN classifier for rice varieties, **94% accuracy**; won **IIT PALS Turbotech**.
+
+`CNN` `TensorFlow`
+[Rice-Classification →](https://github.com/Quantlite/Rice-Classification)
+
+</td>
 </tr>
 </table>
 
+<details>
+<summary><b>More work</b></summary>
+
+- **Face recognition surveillance**: multi-face recognition on live RTSP CCTV (InsightFace + ONNX Runtime, threaded capture, vectorized similarity search, GPU acceleration)
+- **TurtleBot3 autonomous mapping** with ROS 2 SLAM and navigation in Gazebo
+- **e-Yantra (IIT Bombay)** robotics tasks: PacBot maze controller, PID line following with pick-and-place, a Q-learning line follower
+- **Algorithms**: 0/1 Knapsack with DP and Branch & Bound ([repo](https://github.com/Quantlite/knapsack-branch-and-bound)), a book recommender ([repo](https://github.com/Quantlite/book-recommendation-system-ml))
+
+</details>
+
 ---
 
-## GitHub Activity
+## Achievements
 
-I use GitHub as a record of what I build, experiment with, and learn.
+| | |
+|---|---|
+| 🏆 **Winner, SCIMIT 2026 (MVIT)** | AI microplastic analysis · ₹25,000 |
+| 🏆 **Winner, 36-hour National Hackathon, KIT** | ₹25,000 |
+| 🏆 **Winner, IIT PALS Turbotech** | CNN rice classification, 94% accuracy |
+| 🎯 **Grand Finalist, India Innovates 2026** | AI microplastic detection |
+| 💰 **Funded, NASSCOM Foundation × Cisco** | Underwater rover · ₹5,00,000 |
+| 🎓 **e-Yantra, IIT Bombay** | ROS 2 robotics program |
 
-### Contribution Map
+---
+
+## Toolbox
+
+**Languages** &nbsp;
+![Python](https://img.shields.io/badge/Python-18181B?style=flat-square&logo=python&logoColor=3776AB)
+![C++](https://img.shields.io/badge/C++17-18181B?style=flat-square&logo=cplusplus&logoColor=00599C)
+![C](https://img.shields.io/badge/C-18181B?style=flat-square&logo=c&logoColor=A8B9CC)
+![Bash](https://img.shields.io/badge/Bash-18181B?style=flat-square&logo=gnubash&logoColor=4EAA25)
+
+**ML & Vision** &nbsp;
+![PyTorch](https://img.shields.io/badge/PyTorch-18181B?style=flat-square&logo=pytorch&logoColor=EE4C2C)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-18181B?style=flat-square&logo=tensorflow&logoColor=FF6F00)
+![OpenVINO](https://img.shields.io/badge/OpenVINO-18181B?style=flat-square&logo=intel&logoColor=0071C5)
+![ONNX](https://img.shields.io/badge/ONNX_Runtime-18181B?style=flat-square&logo=onnx&logoColor=white)
+![YOLO](https://img.shields.io/badge/YOLO-18181B?style=flat-square)
+![OpenCV](https://img.shields.io/badge/OpenCV-18181B?style=flat-square&logo=opencv&logoColor=5C3EE8)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-18181B?style=flat-square&logo=scikit-learn&logoColor=F7931E)
+
+**Robotics & 3D** &nbsp;
+![ROS 2](https://img.shields.io/badge/ROS_2_Humble-18181B?style=flat-square&logo=ros&logoColor=white)
+![SLAM](https://img.shields.io/badge/RTAB--Map_·_ORB--SLAM3_·_OpenVINS-18181B?style=flat-square)
+![Eigen](https://img.shields.io/badge/Eigen-18181B?style=flat-square)
+![Open3D](https://img.shields.io/badge/Open3D-18181B?style=flat-square)
+![RealSense](https://img.shields.io/badge/RealSense_D455-18181B?style=flat-square&logo=intel&logoColor=0071C5)
+![Gazebo](https://img.shields.io/badge/Gazebo-18181B?style=flat-square)
+
+**Embedded & Systems** &nbsp;
+![ESP32](https://img.shields.io/badge/ESP32--S3_·_ESP--IDF-18181B?style=flat-square&logo=espressif&logoColor=E7352C)
+![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-18181B?style=flat-square&logo=raspberrypi&logoColor=A22846)
+![Protocols](https://img.shields.io/badge/CAN_·_RS--485_·_Modbus_TCP_·_MQTT-18181B?style=flat-square)
+![Qt](https://img.shields.io/badge/Qt5-18181B?style=flat-square&logo=qt&logoColor=41CD52)
+![Linux](https://img.shields.io/badge/Linux-18181B?style=flat-square&logo=linux&logoColor=FCC624)
+![CMake](https://img.shields.io/badge/CMake-18181B?style=flat-square&logo=cmake&logoColor=064F8C)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-18181B?style=flat-square&logo=githubactions&logoColor=2088FF)
+
+---
+
+## Right now
+
+- 🔭 Finding the **lowest-compute visual SLAM** that can map once and localize on a CPU-only ARM robot
+- 🧪 Training OPTISENSE's detector on a multi-polymer dataset (ABS, Nylon, PE, PET, PS, PVC)
+- 🤝 **Open to:** ML / Computer Vision / Robotics Perception internships and junior roles, startups especially
+
+---
 
 <div align="center">
 
 <picture>
-  <source
-    media="(prefers-color-scheme: dark)"
-    srcset="https://raw.githubusercontent.com/Quantlite/Quantlite/output/github-contribution-grid-snake-dark.svg"
-  />
-  <source
-    media="(prefers-color-scheme: light)"
-    srcset="https://raw.githubusercontent.com/Quantlite/Quantlite/output/github-contribution-grid-snake.svg"
-  />
-  <img
-    src="https://raw.githubusercontent.com/Quantlite/Quantlite/output/github-contribution-grid-snake.svg"
-    alt="GitHub contribution activity"
-    width="100%"
-  />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Quantlite/Quantlite/output/github-contribution-grid-snake-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Quantlite/Quantlite/output/github-contribution-grid-snake.svg"/>
+  <img src="https://raw.githubusercontent.com/Quantlite/Quantlite/output/github-contribution-grid-snake.svg" alt="GitHub contribution activity" width="100%"/>
 </picture>
 
-</div>
+**Let's build machines that see, decide and act.**
 
-> The contribution visualization above is generated from my GitHub activity.
-
----
-
-## What I'm Building
-
-### Computer Vision
-
-Real-time vision systems that allow machines to understand their surroundings.
-
-- Object detection
-- Image processing
-- YOLO
-- Face recognition
-- Depth-camera perception
-- Point-cloud processing
-
-### Machine Learning
-
-Models designed around practical problems rather than datasets alone.
-
-- Deep learning
-- CNNs
-- RNNs
-- Supervised learning
-- Computer vision models
-- Efficient inference
-
-### Robotics
-
-Connecting perception and intelligence to physical systems.
-
-- ROS 2
-- Gazebo
-- SLAM
-- Sensor fusion
-- Autonomous navigation
-- Path planning
-- Real-time robotic systems
-
----
-
-# Featured Work
-
-## 🌊 Semi-Autonomous Underwater Rover
-
-**Inspection & Salvage**
-
-A semi-autonomous underwater inspection and salvage system designed for remote monitoring and operation in underwater environments.
-
-**Built around:**
-
-`Robotics` · `Computer Vision` · `Machine Learning` · `Real-Time Control`
-
-**Highlights**
-
-- Real-time control system for an underwater rover
-- Machine-learning-based human detection
-- Remote underwater monitoring
-- Designed for inspection and salvage applications
-- Received **₹5,00,000 funding** from NASSCOM Foundation & Cisco
-
-**Repository:** Private — available on request
-
----
-
-## 🤖 Autonomous Mapping — TurtleBot Burger
-
-**ROS 2 · SLAM · Navigation**
-
-An autonomous navigation system developed around ROS 2 for mapping and navigating unknown environments.
-
-**Built around:**
-
-`ROS 2` · `SLAM` · `Gazebo` · `Sensor Fusion` · `Path Planning`
-
-**Highlights**
-
-- Autonomous mapping
-- Multi-sensor fusion
-- Path planning
-- Navigation in simulation environments
-- Approximately **25% improvement in mapping accuracy**
-- Approximately **30% reduction in navigation errors**
-
-**Repository:** Private — available on request
-
----
-
-## 🔬 Microplastic Detection System
-
-**Computer Vision · YOLOv8**
-
-A real-time computer vision system designed to detect microplastic contamination.
-
-**Repository:**  
-[Quantlite/microplastic_dect](https://github.com/Quantlite/microplastic_dect)
-
-**Built around:**
-
-`YOLOv8` · `OpenCV` · `Computer Vision` · `Deep Learning`
-
-**Highlights**
-
-- Real-time microplastic detection
-- Computer-vision-based analysis
-- Approximately **93–96% accuracy**
-- Won **₹25,000** at a national-level competition
-
----
-
-## 👁️ Real-Time AI Face Recognition Surveillance
-
-A real-time surveillance system capable of detecting and recognizing multiple faces from live RTSP CCTV streams.
-
-**Built around:**
-
-`Python` · `OpenCV` · `InsightFace` · `Flask` · `SQLite`
-
-**Engineering**
-
-- Multi-face detection
-- Face recognition
-- Vector similarity matching
-- Frame buffering
-- Multithreaded processing
-- Dynamic face registration
-- Age/gender prediction
-- Live RTSP stream processing
-
-**Repository:** Private — available on request
-
----
-
-# Current Lab
-
-Things currently occupying my engineering time:
-
-### 🔹 Robotics Perception
-
-Point-cloud processing for detecting and isolating target pallets from depth-camera data for an automated forklift system.
-
-### 🔹 ROS 2
-
-Working with:
-
-`SLAM` · `Navigation` · `Sensor Fusion` · `Gazebo`
-
-### 🔹 Computer Vision
-
-Experimenting with real-time object detection and efficient inference for practical deployments.
-
-### 🔹 AI Systems
-
-Exploring ways to move machine-learning models closer to real-world and edge applications.
-
-### 🔹 Research & Competitions
-
-Building prototypes around AI, robotics, environmental monitoring, and intelligent physical systems.
-
----
-
-# Technical Stack
-
-### Languages
-
-![Python](https://img.shields.io/badge/Python-18181B?style=flat-square&logo=python&logoColor=3776AB)
-
-### Machine Learning
-
-![PyTorch](https://img.shields.io/badge/PyTorch-18181B?style=flat-square&logo=pytorch&logoColor=EE4C2C)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-18181B?style=flat-square&logo=tensorflow&logoColor=FF6F00)
-![Scikit Learn](https://img.shields.io/badge/Scikit--Learn-18181B?style=flat-square&logo=scikit-learn&logoColor=F7931E)
-
-### Computer Vision
-
-![OpenCV](https://img.shields.io/badge/OpenCV-18181B?style=flat-square&logo=opencv&logoColor=5C3EE8)
-![YOLO](https://img.shields.io/badge/YOLO-18181B?style=flat-square&logoColor=white)
-
-### Robotics
-
-![ROS 2](https://img.shields.io/badge/ROS_2-18181B?style=flat-square&logo=ros&logoColor=22314E)
-![Gazebo](https://img.shields.io/badge/Gazebo-18181B?style=flat-square&logoColor=white)
-
-### Data
-
-![NumPy](https://img.shields.io/badge/NumPy-18181B?style=flat-square&logo=numpy&logoColor=013243)
-![Pandas](https://img.shields.io/badge/Pandas-18181B?style=flat-square&logo=pandas&logoColor=150458)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-18181B?style=flat-square&logo=plotly&logoColor=white)
-
-### Engineering
-
-![Git](https://img.shields.io/badge/Git-18181B?style=flat-square&logo=git&logoColor=F05032)
-![Linux](https://img.shields.io/badge/Linux-18181B?style=flat-square&logo=linux&logoColor=FCC624)
-![VS Code](https://img.shields.io/badge/VS_Code-18181B?style=flat-square&logo=visual-studio-code&logoColor=007ACC)
-
----
-
-# Experience
-
-## R&D Intern — GOAT Robotics
-
-**Coimbatore, India · June 2026 – Present**
-
-Working on robotics perception using **Open3D and OpenCV**.
-
-Current work includes developing a point-cloud processing pipeline to detect and isolate a target pallet from depth-camera data, supporting an automated forklift mechanism for accurate pallet pickup.
-
----
-
-# Achievements
-
-| Year | Achievement |
-|---|---|
-| **2026** | 🏆 **Winner — SCIMIT 2026 (MVIT)** · AI-based microplastic analysis · ₹25,000 |
-| **2026** | 🎯 **Finalist — India Innovates 2026** · Presented AI-based microplastic detection |
-| **2025** | 🏆 **Winner — 36-Hour National Hackathon, KIT** · 90%+ accuracy · ₹25,000 |
-| **2024** | 🏆 **Winner — IIT PALS Turbotech Build** · CNN-based rice classification · 94% accuracy |
-| **2025** | 🎓 **e-Yantra ROS 2 Certified Participant — IIT Bombay** |
-
----
-
-# Education
-
-**B.E. Computer Science & Engineering**
-
-KIT — Kalaignar Karunanidhi Institute of Technology  
-Coimbatore, India · **2024 – Present**
-
----
-
-# What I Want to Build Next
-
-I'm interested in systems where **AI leaves the screen and becomes part of the physical world**.
-
-That means:
-
-- Intelligent robots
-- Autonomous navigation
-- Computer vision at the edge
-- Multi-sensor perception
-- AI-assisted industrial systems
-- Environmental monitoring
-- Efficient real-time inference
-- Research-driven prototypes
-
-The long-term goal is simple:
-
-> **Build machines that can perceive their environment, make useful decisions, and act on them.**
-
----
-
-<div align="center">
-
-### Let's build something intelligent.
-
-<br/>
-
-[![GitHub](https://img.shields.io/badge/GitHub-Quantlite-18181B?style=for-the-badge&logo=github)](https://github.com/Quantlite)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-18181B?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/quantlite)
-[![Email](https://img.shields.io/badge/Email-Contact-18181B?style=for-the-badge&logo=gmail)](mailto:rithish21102006@gmail.com)
-
-<br/>
-
-<sub>Machine Learning · Computer Vision · Robotics · ROS 2</sub>
+[![LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/quantlite)
+[![Email](https://img.shields.io/badge/Email_me-18181B?style=for-the-badge&logo=gmail&logoColor=white)](mailto:rithish21102006@gmail.com)
 
 </div>
