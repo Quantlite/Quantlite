@@ -80,12 +80,13 @@ Confidence-adaptive keyword spotting ("Hey Astra") built for an **ESP32-S3 + I2S
 <tr>
 <td width="50%" valign="top">
 
-### 🌊 Semi-autonomous underwater rover
-Inspection and salvage ROV with **ML-based human detection** and a custom ground station.
-- **₹5,00,000 funding** from NASSCOM Foundation × Cisco
+### 🌊 Underwater robotics
+**Semi-autonomous inspection and salvage rover** with ML-based human detection and remote monitoring, **funded ₹5,00,000** by NASSCOM Foundation × Cisco.
 
-`Robotics` `Computer Vision` `Real-time control`
-[Underwater_Rover_Simulation →](https://github.com/Quantlite/Underwater_Rover_Simulation)
+Plus a **ROV telemetry ground station** (Python desktop app): 4-axis vehicle simulation with thruster delay and drag, depth/heading hold PD controllers, arm/disarm, E-stop, 1 s input watchdog, live depth plot, OpenStreetMap view, CSV telemetry and unit tests.
+
+`Robotics` `Control` `Safety` `Python`
+[Ground station →](https://github.com/Quantlite/Underwater_Rover_Simulation)
 
 </td>
 <td width="50%" valign="top">
