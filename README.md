@@ -11,9 +11,15 @@
 [![Portfolio](https://img.shields.io/badge/Portfolio-quantlite.github.io-18181B?style=flat-square&logo=githubpages&logoColor=white)](https://quantlite.github.io)
 ![Location](https://img.shields.io/badge/Coimbatore%2C%20India-18181B?style=flat-square&logo=googlemaps&logoColor=white)
 
-<img src="https://raw.githubusercontent.com/Quantlite/Quantlite/main/assets/pipeline-banner.svg" alt="Perception to Intelligence to Decision to Action" width="100%"/>
-
 </div>
+
+<br/>
+
+Hi, I'm Rithish. Most ML models never leave a notebook. **I build the ones that do.**
+
+I'm an AI/ML engineering student who takes models out of Jupyter and puts them on **real robots, cameras and microcontrollers**. Over six months at GOAT Robotics I shipped a person-detection safety system for warehouse robots, a millimetre-accurate pallet registration pipeline for an autonomous forklift, a visual-SLAM benchmarking harness, a ROS 2 grid navigator, and the firmware for a robot charging dock. Outside work I've quantised a wake-word model down to **37 KB** for an ESP32, built an AI microplastics detector that's now becoming a startup, and won funding to build an underwater rover.
+
+I think in **latency, memory and failure modes**, not just accuracy. If a model can't run on the hardware it was built for, it isn't done yet.
 
 ## In 30 seconds
 
